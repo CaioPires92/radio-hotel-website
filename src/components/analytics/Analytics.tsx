@@ -142,12 +142,12 @@ export default function Analytics({ children }: AnalyticsProps) {
             '@context': 'https://schema.org',
             '@type': 'WebSite',
             name: 'Radio Hotel Serra Negra',
-            url: 'https://radiohotel.com.br',
+            url: 'https://www.radiohotel.com.br',
             potentialAction: {
               '@type': 'SearchAction',
               target: {
                 '@type': 'EntryPoint',
-                urlTemplate: 'https://radiohotel.com.br/search?q={search_term_string}',
+                urlTemplate: 'https://www.radiohotel.com.br/search?q={search_term_string}',
               },
               'query-input': 'required name=search_term_string',
             },

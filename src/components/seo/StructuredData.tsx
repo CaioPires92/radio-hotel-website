@@ -32,7 +32,7 @@ export const hotelStructuredData = {
   description: 'Hotel de luxo em Serra Negra, SP, cercado pela natureza exuberante e muito verde.',
   telephone: PHONE_RESERVAS,
   email: EMAIL_RESERVAS,
-  url: 'https://radiohotel.com.br',
+  url: 'https://www.radiohotel.com.br',
   address: {
     '@type': 'PostalAddress',
     streetAddress: ADDRESS.street,
@@ -47,9 +47,9 @@ export const hotelStructuredData = {
     longitude: -46.7000,
   },
   image: [
-    'https://radiohotel.com.br/images/hero/hero1.jpg',
-    'https://radiohotel.com.br/images/hero/hero2.jpg',
-    'https://radiohotel.com.br/images/hero/hero3.jpg',
+    'https://www.radiohotel.com.br/images/hero/hero1.jpg',
+    'https://www.radiohotel.com.br/images/hero/hero2.jpg',
+    'https://www.radiohotel.com.br/images/hero/hero3.jpg',
   ],
   priceRange: '$$$',
   starRating: {

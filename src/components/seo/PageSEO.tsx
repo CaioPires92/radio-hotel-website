@@ -19,7 +19,7 @@ const PageSEO = ({
   canonicalUrl,
   noIndex = false,
 }: PageSEOProps) => {
-  const baseUrl = 'https://radiohotel.com.br'; // Substitua pela URL real
+  const baseUrl = 'https://www.radiohotel.com.br';
   const fullTitle = title ? `${title} | Radio Hotel Serra Negra` : 'Radio Hotel - Experiência Exclusiva em Serra Negra';
   const defaultDescription = 'Descubra o Radio Hotel, um refúgio de elegância e tradição no coração de Serra Negra, SP. Cercado pela natureza exuberante e muito verde.';
   const metaDescription = description || defaultDescription;

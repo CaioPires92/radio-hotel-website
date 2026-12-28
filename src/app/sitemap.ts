@@ -1,40 +1,24 @@
 import { MetadataRoute } from 'next';
+import { SITE_URL } from '@/lib/site';
 
 export const dynamic = 'force-static';
 
+// Só páginas que existem em src/app
+const pages: { path: string; priority: number }[] = [
+  { path: '', priority: 1 },
+  { path: '/acomodacoes', priority: 0.8 },
+  { path: '/lazer', priority: 0.8 },
+  { path: '/restaurante', priority: 0.8 },
+  { path: '/conventions', priority: 0.8 },
+  { path: '/passeios', priority: 0.7 },
+  { path: '/contato', priority: 0.6 },
+];
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://radiohotelserranegra.com.br';
-  
-  return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/acomodacoes`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/eventos`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/sobre`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/contato`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-  ];
+  return pages.map(({ path, priority }) => ({
+    url: `${SITE_URL}${path}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly',
+    priority,
+  }));
 }

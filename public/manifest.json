@@ -64,7 +64,7 @@
   "related_applications": [
     {
       "platform": "webapp",
-      "url": "https://radiohotel.com.br/manifest.json"
+      "url": "https://www.radiohotel.com.br/manifest.json"
     }
   ],
   "prefer_related_applications": false,

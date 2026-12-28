@@ -5,6 +5,7 @@ import Analytics from '@/components/analytics/Analytics';
 import PWAInstaller, { OfflineIndicator, UpdateBanner } from '@/components/pwa/PWAInstaller';
 import { I18nProvider } from '@/components/i18n/I18nProvider';
 import { defaultLocale, getDictionary } from '@/lib/i18n';
+import { SITE_URL } from '@/lib/site';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -19,7 +20,7 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'Radio Hotel - Experiência Exclusiva em Serra Negra',
     template: '%s | Radio Hotel Serra Negra'
@@ -83,7 +84,8 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: 'https://radiohotelserranegra.com.br',
+    // './' faz cada página apontar para o próprio endereço
+    canonical: './',
   },
 };
 
@@ -123,11 +125,6 @@ export default async function RootLayout({
         <meta name="geo.position" content="-22.6167;-46.7000" />
         <meta name="ICBM" content="-22.6167, -46.7000" />
 
-        {/* Alternate language versions */}
-        <link rel="alternate" hrefLang="pt-BR" href="https://radiohotelserranegra.com.br" />
-        <link rel="alternate" hrefLang="en-US" href="https://radiohotelserranegra.com.br/en-US" />
-        <link rel="alternate" hrefLang="es-ES" href="https://radiohotelserranegra.com.br/es-ES" />
-        <link rel="alternate" hrefLang="x-default" href="https://radiohotelserranegra.com.br" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next';
+import { SITE_URL } from '@/lib/site';
 
 export const dynamic = 'force-static';
 
@@ -7,8 +8,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/private/', '/admin/'],
+      disallow: ['/private/', '/admin/', '/teste', '/ie-overlay-test'],
     },
-    sitemap: 'https://radiohotelserranegra.com.br/sitemap.xml',
+    sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }
