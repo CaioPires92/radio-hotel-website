@@ -50,7 +50,9 @@ export async function openBookingForm(page: Page): Promise<Locator> {
         }
       }
 
-      if (await dialog.isVisible().catch(() => false)) {
+      // Espera abrir antes de tentar outro botão: um segundo clique tiraria o foco do formulário
+      const opened = await dialog.waitFor({ state: 'visible', timeout: 1500 }).then(() => true, () => false);
+      if (opened) {
         await expect(dialog.getByText(/faça sua reserva/i)).toBeVisible({ timeout: 5000 });
         return dialog;
       }

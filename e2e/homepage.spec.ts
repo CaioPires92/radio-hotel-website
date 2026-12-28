@@ -51,7 +51,8 @@ test.describe('Homepage', () => {
     await expect(dialog.getByRole('combobox').first()).toBeVisible();
   });
 
-  // Os botões flutuantes só aparecem depois da área do topo (600px)
+  // Os botões flutuantes só aparecem depois da área do topo (600px) e entram deslizando e girando,
+  // por isso o clique é enviado direto ao botão, sem depender da posição na tela
   test('should show WhatsApp button', async ({ page }) => {
     await scrollPastHero(page);
     await expect(page.getByRole('button', { name: 'Entrar em contato via WhatsApp' })).toBeVisible();
@@ -59,7 +60,7 @@ test.describe('Homepage', () => {
 
   test('should show events modal when scrolling', async ({ page }) => {
     await scrollPastHero(page);
-    await page.getByRole('button', { name: 'Abrir modal de eventos' }).click({ force: true });
+    await page.getByRole('button', { name: 'Abrir modal de eventos' }).dispatchEvent('click');
 
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
@@ -68,7 +69,7 @@ test.describe('Homepage', () => {
 
   test('should show back to top button when scrolling', async ({ page }) => {
     await scrollPastHero(page);
-    await page.getByRole('button', { name: 'Voltar ao topo da página' }).click({ force: true });
+    await page.getByRole('button', { name: 'Voltar ao topo da página' }).dispatchEvent('click');
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(100);
   });
 

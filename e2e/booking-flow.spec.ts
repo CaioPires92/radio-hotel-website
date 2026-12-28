@@ -99,7 +99,9 @@ test.describe('Booking Flow', () => {
   });
 
   test('should keep keyboard focus within the modal while tabbing', async ({ page }) => {
-    await openBookingForm(page);
+    const dialog = await openBookingForm(page);
+    // O formulário só recebe o foco um instante depois de abrir
+    await expect(dialog.locator(':focus')).toHaveCount(1);
 
     for (let i = 0; i < 8; i += 1) {
       await page.keyboard.press('Tab');
