@@ -83,6 +83,7 @@ export default function About() {
                   photo="/about-hotel"
                   alt="Radio Hotel - Vista Externa"
                   sizes="(min-width: 1024px) 60vw, 100vw"
+                  lazy
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy/20 to-transparent" />
               </div>

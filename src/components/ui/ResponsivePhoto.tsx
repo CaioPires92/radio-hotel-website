@@ -3,10 +3,10 @@
 // O site é exportado estático, então o next/image não gera tamanhos menores.
 // Os arquivos vêm de scripts/generate-hero-images.mjs.
 const PHOTOS = {
-  '/images/hero/hero1': [640, 960, 1440, 1920],
-  '/images/hero/hero2': [640, 960, 1440],
-  '/images/hero/hero3': [640, 960, 1440],
-  '/about-hotel': [640, 960, 1440],
+  '/images/hero/hero1': [640, 768, 960, 1440, 1920],
+  '/images/hero/hero2': [640, 768, 960, 1440],
+  '/images/hero/hero3': [640, 768, 960, 1440],
+  '/about-hotel': [640, 768, 960, 1440],
 } as const;
 
 export type PhotoName = keyof typeof PHOTOS;
