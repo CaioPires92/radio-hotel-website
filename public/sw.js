@@ -1,6 +1,6 @@
-const STATIC_CACHE_NAME = 'radio-hotel-static-v4';
-const DYNAMIC_CACHE_NAME = 'radio-hotel-dynamic-v4';
-const IMAGE_CACHE_NAME = 'radio-hotel-images-v4';
+const STATIC_CACHE_NAME = 'radio-hotel-static-v5';
+const DYNAMIC_CACHE_NAME = 'radio-hotel-dynamic-v5';
+const IMAGE_CACHE_NAME = 'radio-hotel-images-v5';
 
 // Assets to cache imediatamente (coisas críticas, leves)
 const STATIC_ASSETS = [
@@ -11,11 +11,8 @@ const STATIC_ASSETS = [
   '/icons/icon-512x512.svg',
 ];
 
-// Imagens "fixas" que vale a pena pré-cachear (hero, logo, etc)
+// Imagens "fixas" que vale a pena pré-cachear (logo); as fotos grandes entram no cache quando aparecem
 const IMAGE_ASSETS = [
-  '/images/hero/hero1.jpg',
-  '/images/hero/hero2.jpg',
-  '/images/hero/hero3.jpg',
   '/logo.png',
   '/logo-color.png',
 ];

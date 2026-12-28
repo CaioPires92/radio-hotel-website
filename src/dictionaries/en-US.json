@@ -86,6 +86,10 @@
     "language": "Language"
   },
   "navbar": {
+    "mobile": {
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu"
+    },
     "whatsapp": {
       "bookingMessage": "Hello! I would like to make a reservation at Radio Hotel Serra Negra. Can you help me?"
     }
@@ -116,6 +120,8 @@
       "description": "Tradition and lush nature: your private retreat in the heart of Serra Negra."
     },
     "carousel": {
+      "prev": "Previous slide",
+      "next": "Next slide",
       "ariaLabel": "Hotel image carousel",
       "play": "Play",
       "pause": "Pause"
@@ -433,6 +439,7 @@
     }
   },
   "booking": {
+    "closeForm": "Close booking form",
     "title": "Make Your Reservation",
     "subtitle": "Book your stay and enjoy unique moments",
     "checkIn": "Check-in",
@@ -491,6 +498,8 @@
     },
     "whatsappMessage": "Hello! I would like to make a reservation at Radio Hotel from {checkIn} to {checkOut}, {adults} adult(s) and {children} child(ren). Room type: {roomType}.",
     "validation": {
+      "roomTypeRequired": "Choose a room type",
+      "childrenAgesRequired": "Enter the age of every child",
       "required": "This field is required",
       "email": "Invalid email",
       "phone": "Invalid phone",

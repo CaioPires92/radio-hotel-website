@@ -2,14 +2,14 @@
 
 import { createContext, useContext, ReactNode, useEffect, useState } from 'react';
 import ptBR from '@/dictionaries/pt-BR.json';
-import enUS from '@/dictionaries/en-US.json';
-import esES from '@/dictionaries/es-ES.json';
 
-const LOCALE_MAP = {
-  'pt-BR': ptBR as unknown as Record<string, unknown>,
-  'en-US': enUS as unknown as Record<string, unknown>,
-  'es-ES': esES as unknown as Record<string, unknown>,
-} as const;
+const DEFAULT_DICTIONARY = ptBR as unknown as Record<string, unknown>;
+
+// Os outros idiomas só são baixados quando o visitante troca
+const LOADERS: Record<string, () => Promise<{ default: unknown }>> = {
+  'en-US': () => import('@/dictionaries/en-US.json'),
+  'es-ES': () => import('@/dictionaries/es-ES.json'),
+};
 import { Locale } from '@/lib/i18n';
 
 interface I18nContextType {
@@ -38,13 +38,30 @@ export function I18nProvider({ children, initialLocale, initialDictionary }: I18
   const [locale, setLocale] = useState<Locale>(initialLocale || 'pt-BR');
   const [isLoading, setIsLoading] = useState(false);
   const [dictionary, setDictionary] = useState<Record<string, unknown>>(
-    initialDictionary || LOCALE_MAP[(initialLocale || 'pt-BR') as keyof typeof LOCALE_MAP]
+    initialDictionary || DEFAULT_DICTIONARY
   );
 
   useEffect(() => {
+    const load = LOADERS[locale];
+    if (!load) {
+      setDictionary(DEFAULT_DICTIONARY);
+      return;
+    }
+
+    let active = true;
     setIsLoading(true);
-    setDictionary(LOCALE_MAP[(locale as keyof typeof LOCALE_MAP)] || LOCALE_MAP['pt-BR']);
-    setIsLoading(false);
+    load()
+      .then((module) => {
+        if (active) setDictionary(module.default as Record<string, unknown>);
+      })
+      .catch((error) => console.error('Falha ao carregar o idioma:', error))
+      .finally(() => {
+        if (active) setIsLoading(false);
+      });
+    return () => {
+      active = false;
+      setIsLoading(false);
+    };
   }, [locale]);
   
   // Translation function that uses loaded dictionary

@@ -151,9 +151,13 @@ const Accommodations = ({ onBookingClick, compact }: AccommodationsProps) => {
   const [isGalleryOpen, setIsGalleryOpen] = useState(false);
   const [currentPhotoIndex, setCurrentPhotoIndex] = useState(0);
   const { t } = useTranslation();
-  // Mantém estado local para navegação e filtro, usando apenas os dados estáticos do projeto
-  const [rooms, setRooms] = useState<Room[]>(roomsData(t));
-  const [allRooms, setAllRooms] = useState<Room[]>(roomsData(t));
+  // Quartos derivados dos dados estáticos; guardar em estado causava laço de renderização quando `t` mudava
+  const [categoryFilter, setCategoryFilter] = useState<string | null>(null);
+  const allRooms = useMemo(() => roomsData(t), [t]);
+  const rooms = useMemo(() => {
+    const filtered = categoryFilter ? allRooms.filter((r) => r.name === categoryFilter) : [];
+    return filtered.length ? filtered : allRooms;
+  }, [allRooms, categoryFilter]);
   const categories = useMemo(() => ['Apartamento Standard', 'Apartamento Luxo', 'Suíte Master', 'Apto Conjugado', 'Suíte Luxo'], []);
   const [activeCategory, setActiveCategory] = useState<string>(categories[0]);
 
@@ -207,17 +211,9 @@ const Accommodations = ({ onBookingClick, compact }: AccommodationsProps) => {
     }
   };
 
-  useEffect(() => {
-    const staticRooms = roomsData(t);
-    setAllRooms(staticRooms);
-    setRooms(staticRooms);
-    setCurrentRoom(0);
-  }, [t]);
-
   const handleCategoryChange = (cat: string) => {
     setActiveCategory(cat);
-    const filtered = allRooms.filter((r) => r.name === cat);
-    setRooms(filtered.length ? filtered : allRooms);
+    setCategoryFilter(cat);
     setCurrentRoom(0);
   };
 

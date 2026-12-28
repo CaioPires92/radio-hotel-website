@@ -1,78 +1,11 @@
 import { test, expect, type Page, type Locator } from '@playwright/test';
+import { openBookingForm } from './helpers';
 
 function toDisplayDate(date: Date): string {
   const dd = String(date.getDate()).padStart(2, '0');
   const mm = String(date.getMonth() + 1).padStart(2, '0');
   const yyyy = date.getFullYear();
   return `${dd}/${mm}/${yyyy}`;
-}
-
-async function openBookingForm(page: Page): Promise<Locator> {
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await page.waitForLoadState('domcontentloaded');
-
-  const dialog = page.getByRole('dialog');
-  if (await dialog.isVisible().catch(() => false)) return dialog;
-
-  const openCandidates = [
-    'button[aria-label="Reservar pelo menu"]',
-    '#home button[aria-label*="Reserve"]',
-    '#home button[aria-label*="Reservar"]',
-    'button:has-text("Reserve Agora")',
-    'button:has-text("Reservar Agora")',
-  ];
-
-  const deadlineMs = 15000;
-  const startedAt = Date.now();
-
-  while (Date.now() - startedAt < deadlineMs) {
-    const openedByHook = await page.evaluate(() => {
-      type E2EWindow = Window & { __openBookingFormForE2E?: () => void };
-      const e2eWindow = window as E2EWindow;
-      if (typeof e2eWindow.__openBookingFormForE2E === 'function') {
-        e2eWindow.__openBookingFormForE2E();
-        return true;
-      }
-      return false;
-    });
-
-    if (openedByHook && (await dialog.isVisible().catch(() => false))) {
-      await expect(dialog.getByText(/faça sua reserva/i)).toBeVisible({ timeout: 5000 });
-      return dialog;
-    }
-
-    for (const selector of openCandidates) {
-      const candidate = page.locator(selector).first();
-      if ((await candidate.count()) === 0) continue;
-      if (!(await candidate.isVisible().catch(() => false))) continue;
-
-      try {
-        await candidate.scrollIntoViewIfNeeded();
-        await candidate.click({ timeout: 1500 });
-      } catch {
-        try {
-          await candidate.click({ force: true, timeout: 1500 });
-        } catch {
-          // Try next candidate
-        }
-      }
-
-      if (await dialog.isVisible().catch(() => false)) {
-        await expect(dialog.getByText(/faça sua reserva/i)).toBeVisible({ timeout: 5000 });
-        return dialog;
-      }
-    }
-
-    await page.waitForTimeout(300);
-  }
-
-  const availableButtons = await page
-    .locator('button')
-    .evaluateAll((nodes) => nodes.map((node) => (node.textContent || '').trim()).filter(Boolean).slice(0, 12));
-
-  throw new Error(
-    `Could not open booking form dialog from known trigger buttons. Buttons seen: ${availableButtons.join(' | ')}`
-  );
 }
 
 async function selectComboboxOption(
@@ -166,7 +99,9 @@ test.describe('Booking Flow', () => {
   });
 
   test('should keep keyboard focus within the modal while tabbing', async ({ page }) => {
-    await openBookingForm(page);
+    const dialog = await openBookingForm(page);
+    // O formulário só recebe o foco um instante depois de abrir
+    await expect(dialog.locator(':focus')).toHaveCount(1);
 
     for (let i = 0; i < 8; i += 1) {
       await page.keyboard.press('Tab');

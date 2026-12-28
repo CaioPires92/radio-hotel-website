@@ -1,5 +1,15 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { openBookingForm, waitForHomeReady } from './helpers';
+
+// Rola aos poucos: os botões reagem ao evento de rolagem, que só é escutado após a página hidratar
+async function scrollPastHero(page: Page) {
+  await expect(async () => {
+    await page.evaluate(() => window.scrollTo(0, 900));
+    await page.evaluate(() => window.scrollTo(0, 1000));
+    await expect(page.getByRole('button', { name: 'Voltar ao topo da página' })).toBeVisible({ timeout: 1000 });
+  }).toPass({ timeout: 15000 });
+}
 
 test.describe('Homepage', () => {
   test.beforeEach(async ({ page }) => {
@@ -18,65 +28,49 @@ test.describe('Homepage', () => {
   });
 
   test('should have working navigation', async ({ page }) => {
-    // Check if navigation items are clickable
-    const navItems = ['Início', 'Sobre', 'Acomodações', 'Eventos', 'Contato'];
+    const nav = page.locator('nav');
+    const menuButton = nav.getByRole('button', { name: /abrir menu/i });
+    if (await menuButton.isVisible()) {
+      // Repete o toque até o menu responder (a página pode ainda estar carregando)
+      await expect(async () => {
+        if (await menuButton.isVisible()) await menuButton.click();
+        await expect(page.locator('#mobile-menu')).toBeVisible({ timeout: 1000 });
+      }).toPass({ timeout: 15000 });
+    }
 
-    for (const item of navItems) {
-      const navLink = page.getByText(item);
-      await expect(navLink).toBeVisible();
+    for (const item of ['Início', 'Acomodações', 'Restaurante', 'Contato']) {
+      await expect(nav.getByRole('link', { name: item }).filter({ visible: true }).first()).toBeVisible();
     }
   });
 
   test('should display booking form', async ({ page }) => {
-    // Scroll to booking form section
-    await page.locator('[data-testid="booking-form"]').scrollIntoViewIfNeeded();
+    const dialog = await openBookingForm(page);
 
-    // Check if booking form is visible
-    await expect(page.locator('[data-testid="booking-form"]')).toBeVisible();
-
-    // Check if form fields are present
-    await expect(page.locator('input[type="date"]').first()).toBeVisible();
-    await expect(page.locator('select').first()).toBeVisible();
+    await expect(dialog.locator('#check-in-input')).toBeVisible();
+    await expect(dialog.locator('#check-out-input')).toBeVisible();
+    await expect(dialog.getByRole('combobox').first()).toBeVisible();
   });
 
+  // Os botões flutuantes só aparecem depois da área do topo (600px) e entram deslizando e girando,
+  // por isso o clique é enviado direto ao botão, sem depender da posição na tela
   test('should show WhatsApp button', async ({ page }) => {
-    // Wait for WhatsApp button to appear (it has a delay)
-    await page.waitForTimeout(2000);
-
-    // Check if WhatsApp button is visible
-    const whatsappButton = page.locator('[data-testid="whatsapp-button"]');
-    await expect(whatsappButton).toBeVisible();
+    await scrollPastHero(page);
+    await expect(page.getByRole('button', { name: 'Entrar em contato via WhatsApp' })).toBeVisible();
   });
 
   test('should show events modal when scrolling', async ({ page }) => {
-    // Scroll down to trigger the events modal
-    await page.evaluate(() => window.scrollTo(0, 700));
+    await scrollPastHero(page);
+    await page.getByRole('button', { name: 'Abrir modal de eventos' }).dispatchEvent('click');
 
-    // Wait for the modal to appear
-    await page.waitForTimeout(1000);
-
-    // Check if pop button appears
-    const popButton = page.locator('[data-testid="pop-button"]');
-    await expect(popButton).toBeVisible();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    expect(await dialog.locator('.events-modal-carousel img').count()).toBeGreaterThan(0);
   });
 
   test('should show back to top button when scrolling', async ({ page }) => {
-    // Scroll down to trigger back to top button
-    await page.evaluate(() => window.scrollTo(0, 400));
-
-    // Wait for button to appear
-    await page.waitForTimeout(500);
-
-    // Check if back to top button is visible
-    const backToTopButton = page.locator('[data-testid="back-to-top"]');
-    await expect(backToTopButton).toBeVisible();
-
-    // Click the button and check if it scrolls to top
-    await backToTopButton.click();
-    await page.waitForTimeout(1000);
-
-    const scrollY = await page.evaluate(() => window.scrollY);
-    expect(scrollY).toBeLessThan(100);
+    await scrollPastHero(page);
+    await page.getByRole('button', { name: 'Voltar ao topo da página' }).dispatchEvent('click');
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(100);
   });
 
   test('should be responsive on mobile', async ({ page }) => {
@@ -96,6 +90,7 @@ test.describe('Homepage', () => {
 
   test('should pass accessibility tests', async ({ page }) => {
     // Run accessibility scan
+    await waitForHomeReady(page);
     const accessibilityScanResults = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
       .analyze();
@@ -114,6 +109,14 @@ test.describe('Homepage', () => {
 
     // Check structured data
     const structuredData = page.locator('script[type="application/ld+json"]');
-    await expect(structuredData).toBeAttached();
+    await expect(structuredData.first()).toBeAttached();
+  });
+
+  test('should tell search engines the official address', async ({ page }) => {
+    const canonical = page.locator('link[rel="canonical"]');
+    await expect(canonical).toHaveAttribute('href', /^https:\/\/www\.radiohotel\.com\.br\/?$/);
+
+    await page.goto('/contato');
+    await expect(canonical).toHaveAttribute('href', 'https://www.radiohotel.com.br/contato');
   });
 });

@@ -4,7 +4,7 @@ import './globals.css';
 import Analytics from '@/components/analytics/Analytics';
 import PWAInstaller, { OfflineIndicator, UpdateBanner } from '@/components/pwa/PWAInstaller';
 import { I18nProvider } from '@/components/i18n/I18nProvider';
-import { defaultLocale, getDictionary } from '@/lib/i18n';
+import { defaultLocale } from '@/lib/i18n';
 import { SITE_URL } from '@/lib/site';
 
 const inter = Inter({
@@ -89,14 +89,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   // Get locale from URL or use default
   const locale = defaultLocale; // Server-side rendering uses default locale
-  const dictionary = await getDictionary(locale);
 
   return (
     <html lang={locale} className={`${inter.variable} ${playfair.variable}`} suppressHydrationWarning>
@@ -210,7 +209,7 @@ export default async function RootLayout({
       </head>
       <body className={`${inter.className} antialiased`}>
         <a href="#main-content" className="skip-link">Pular para o conteúdo principal</a>
-        <I18nProvider initialLocale={locale} initialDictionary={dictionary}>
+        <I18nProvider initialLocale={locale}>
           <Analytics>
             <OfflineIndicator />
             <UpdateBanner />

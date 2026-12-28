@@ -25,6 +25,7 @@ export default defineConfig({
   },
 
   /* Configure projects for major browsers */
+  /* No CI, só Chromium (computador e celular): é o navegador instalado lá */
   projects: [
     {
       name: 'chromium',
@@ -60,7 +61,7 @@ export default defineConfig({
     //   name: 'Google Chrome',
     //   use: { ...devices['Desktop Chrome'], channel: 'chrome' },
     // },
-  ],
+  ].filter((p) => !process.env.CI || ['chromium', 'Mobile Chrome'].includes(p.name)),
 
   /* Run your local dev server before starting the tests */
   webServer: {
