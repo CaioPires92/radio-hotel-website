@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { openBookingForm, waitForHomeReady } from './helpers';
 import AxeBuilder from '@axe-core/playwright';
 
 test.describe('Advanced Accessibility Tests', () => {
@@ -7,6 +8,7 @@ test.describe('Advanced Accessibility Tests', () => {
   });
 
   test('should pass comprehensive accessibility audit', async ({ page }) => {
+    await waitForHomeReady(page);
     const accessibilityScanResults = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
       .analyze();
@@ -47,7 +49,7 @@ test.describe('Advanced Accessibility Tests', () => {
 
   test('should have proper form labels', async ({ page }) => {
     // Open booking form to test form accessibility
-    await page.getByRole('region', { name: /hero\.carousel\.ariaLabel/i }).getByRole('button', { name: /reservar agora/i }).click();
+    await openBookingForm(page);
     await expect(page.locator('[role="dialog"]')).toBeVisible();
     
     const inputs = await page.locator('input, select, textarea').all();
@@ -95,6 +97,7 @@ test.describe('Advanced Accessibility Tests', () => {
 
   test('should have proper color contrast', async ({ page }) => {
     // This test uses axe-core to check color contrast
+    await waitForHomeReady(page);
     const accessibilityScanResults = await new AxeBuilder({ page })
       .withTags(['wcag2aa'])
       .include('body')
@@ -120,7 +123,7 @@ test.describe('Advanced Accessibility Tests', () => {
 
   test('should handle focus management in modals', async ({ page }) => {
     // Open booking form
-    await page.getByRole('button', { name: /reservar agora/i }).click();
+    await openBookingForm(page);
     await expect(page.locator('[role="dialog"]')).toBeVisible();
     
     // Focus should be trapped within modal
@@ -202,7 +205,7 @@ test.describe('Advanced Accessibility Tests', () => {
 
   test('should have proper error handling accessibility', async ({ page }) => {
     // Open booking form and trigger validation errors
-    await page.getByRole('button', { name: /reservar agora/i }).click();
+    await openBookingForm(page);
     await expect(page.locator('[role="dialog"]')).toBeVisible();
     
     // Submit form without filling required fields
@@ -229,7 +232,7 @@ test.describe('Advanced Accessibility Tests', () => {
     
     // Animations should respect reduced motion (this is hard to test automatically,
     // but we can at least ensure the page loads and functions)
-    await page.getByRole('button', { name: /reservar agora/i }).click();
+    await openBookingForm(page);
     await expect(page.locator('[role="dialog"]')).toBeVisible();
   });
 });

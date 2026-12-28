@@ -77,6 +77,10 @@
     "restaurant": "Restaurante"
   },
   "navbar": {
+    "mobile": {
+      "openMenu": "Abrir menú",
+      "closeMenu": "Cerrar menú"
+    },
     "whatsapp": {
       "bookingMessage": "¡Hola! Me gustaría hacer una reserva en el Radio Hotel Serra Negra. ¿Pueden ayudarme?"
     }
@@ -107,6 +111,8 @@
       "description": "Explora las bellezas naturales de la región, con cascadas cristalinas, senderos ecológicos y una vista impresionante de la Serra da Mantiqueira."
     },
     "carousel": {
+      "prev": "Diapositiva anterior",
+      "next": "Diapositiva siguiente",
       "ariaLabel": "Carrusel de imágenes del hotel",
       "play": "Reproducir",
       "pause": "Pausar"
@@ -432,6 +438,7 @@
     "dinner": "Cena"
   },
   "booking": {
+    "closeForm": "Cerrar formulario de reserva",
     "title": "Haz tu Reserva",
     "subtitle": "Reserve su estadía en Radio Hotel y disfrute de momentos únicos en Serra Negra",
     "checkIn": "Check-in",
@@ -490,6 +497,8 @@
     },
     "whatsappMessage": "¡Hola! Me gustaría hacer una reserva en Radio Hotel del {checkIn} al {checkOut}, {adults} adulto(s) y {children} niño(s). Tipo de habitación: {roomType}.",
     "validation": {
+      "roomTypeRequired": "Elija el tipo de habitación",
+      "childrenAgesRequired": "Indique la edad de todos los niños",
       "required": "Este campo es obligatorio",
       "email": "Correo electrónico inválido",
       "phone": "Teléfono inválido",
