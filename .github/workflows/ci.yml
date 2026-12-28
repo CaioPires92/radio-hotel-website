@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   lint-and-test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     
     strategy:
@@ -60,7 +60,7 @@ jobs:
         retention-days: 30
 
   lighthouse-audit:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     needs: lint-and-test
     
@@ -87,7 +87,7 @@ jobs:
         uploadArtifacts: true
 
   accessibility-audit:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     needs: lint-and-test
     
