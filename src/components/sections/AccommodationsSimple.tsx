@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Camera, ChevronLeft, ChevronRight, Phone, Wifi, Coffee, Tv, Wind, X } from 'lucide-react';
-import Image from 'next/image';
+import RoomPhoto from '@/components/ui/RoomPhoto';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { useTranslation } from '@/components/i18n/I18nProvider';
@@ -54,7 +54,7 @@ function getRooms(t: (key: string) => string): Room[] {
           tag: 'Standard vista interna',
         },
         {
-          src: '/images/rooms/Apartamento-standard-interno2.jpg',
+          src: '/images/rooms/Apartamento-standard-interno2-1440.webp',
           tag: 'Standard frente rua',
         },
       ],
@@ -64,16 +64,16 @@ function getRooms(t: (key: string) => string): Room[] {
       name: 'Apartamento Luxo',
       type: 'Luxo',
       description: 'Mais espaço e vista para a piscina ou jardim.',
-      image: '/images/rooms/Apartamento-luxo.jpg',
+      image: '/images/rooms/Apartamento-luxo-1440.webp',
       amenities: commonAmenities,
       tags: ['Luxo (quarto)', 'Luxo com vista piscina/jardim'],
       gallery: [
         {
-          src: '/images/rooms/Apartamento-luxo.jpg',
+          src: '/images/rooms/Apartamento-luxo-1440.webp',
           tag: 'Luxo (quarto)',
         },
         {
-          src: '/images/rooms/Apartamento-luxo2.jpg',
+          src: '/images/rooms/Apartamento-luxo2-1440.webp',
           tag: 'Luxo com vista piscina/jardim',
         },
       ],
@@ -83,12 +83,12 @@ function getRooms(t: (key: string) => string): Room[] {
       name: 'Apto Conjugado',
       type: 'Conjugado',
       description: 'Apartamento Familiar com dois dormitórios e um toalete',
-      image: '/images/rooms/conjugado.jpg',
+      image: '/images/rooms/conjugado-1440.webp',
       amenities: commonAmenities,
       tags: ['Conjugado'],
       gallery: [
         {
-          src: '/images/rooms/conjugado.jpg',
+          src: '/images/rooms/conjugado-1440.webp',
           tag: 'Conjugado',
         },
         {
@@ -121,7 +121,7 @@ function getRooms(t: (key: string) => string): Room[] {
       name: 'Suíte Master',
       type: 'Master',
       description: 'Suíte ampla com duas camas de casal king size, no mesmo ambiente, com sacada e vista para a piscina.',
-      image: '/images/rooms/Suite-Master2.jpg',
+      image: '/images/rooms/Suite-Master2-1440.webp',
       amenities: commonAmenities,
       tags: ['Master com sacada', 'Master especial'],
       gallery: [
@@ -130,7 +130,7 @@ function getRooms(t: (key: string) => string): Room[] {
           tag: 'Master com sacada',
         },
         {
-          src: '/images/rooms/Suite-Master2.jpg',
+          src: '/images/rooms/Suite-Master2-1440.webp',
           tag: 'Master especial',
         },
       ],
@@ -241,12 +241,10 @@ export default function AccommodationsSimple() {
             >
               <CardContent className="p-0 flex flex-col h-full">
                 <div className="relative w-full aspect-[4/3] bg-black">
-                  <Image
+                  <RoomPhoto
                     src={room.image}
                     alt={room.description || room.name}
-                    fill
                     className="object-cover object-center"
-                    quality={85}
                     sizes="(min-width: 1024px) 33vw, 100vw"
                   />
                   {null}
@@ -326,7 +324,7 @@ export default function AccommodationsSimple() {
             >
               <div className="relative w-full h-full bg-black">
                 {selectedRoom.gallery.length > 0 && (
-                  <Image
+                  <RoomPhoto
                     key={`${selectedRoom.id}-${currentPhotoIndex}`}
                     src={selectedRoom.gallery[currentPhotoIndex].src}
                     alt={
@@ -334,10 +332,8 @@ export default function AccommodationsSimple() {
                       selectedRoom.description ||
                       selectedRoom.name
                     }
-                    fill
                     className="object-cover object-center"
-                    quality={90}
-                    sizes="100vw"
+                    sizes="(min-width: 1024px) 1200px, 200vw"
                   />
                 )}
 
@@ -381,13 +377,11 @@ export default function AccommodationsSimple() {
                           aria-label={`Ver foto ${idx + 1}`}
                           className={`relative h-12 w-16 rounded-md overflow-hidden ring-1 ring-white/40 ${idx === currentPhotoIndex ? 'outline outline-2 outline-gold' : ''}`}
                         >
-                          <Image
+                          <RoomPhoto
                             src={photo.src}
                             alt={photo.tag || selectedRoom.name}
-                            fill
                             className="object-cover"
-                            sizes="(max-width: 768px) 64px, 128px"
-                            quality={70}
+                            sizes="128px"
                           />
                         </button>
                       ))}

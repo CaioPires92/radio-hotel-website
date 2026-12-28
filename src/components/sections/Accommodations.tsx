@@ -9,7 +9,7 @@ import { Pagination, Autoplay } from 'swiper/modules'
 import 'swiper/css'
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import Image from 'next/image';
+import RoomPhoto from '@/components/ui/RoomPhoto';
 import { useTranslation } from '@/components/i18n/I18nProvider';
 import { WHATSAPP_NUMBER } from '@/lib/config';
 import Link from 'next/link';
@@ -48,11 +48,11 @@ const roomsData = (t: (key: string) => string): Room[] => {
       name: 'Apartamento Standard',
       type: 'Apartamento Standard',
       description: '',
-      image: '/images/rooms/Apartamento-standard-interno2.jpg',
+      image: '/images/rooms/Apartamento-standard-interno2-1440.webp',
       amenities: commonAmenities,
       tags: [''],
       gallery: [
-        { src: '/images/rooms/Apartamento-standard-interno2.jpg', tag: '' },
+        { src: '/images/rooms/Apartamento-standard-interno2-1440.webp', tag: '' },
       ],
     },
     {
@@ -72,11 +72,11 @@ const roomsData = (t: (key: string) => string): Room[] => {
       name: 'Apartamento Luxo',
       type: 'Piscina ou jardim',
       description: 'apto luxo com vista para a piscina ou jardim',
-      image: '/images/rooms/Apartamento-luxo2.jpg',
+      image: '/images/rooms/Apartamento-luxo2-1440.webp',
       amenities: commonAmenities,
       tags: ['Luxo com vista piscina/jardim'],
       gallery: [
-        { src: '/images/rooms/Apartamento-luxo2.jpg', tag: 'apto luxo com vista para a piscina ou jardim' },
+        { src: '/images/rooms/Apartamento-luxo2-1440.webp', tag: 'apto luxo com vista para a piscina ou jardim' },
       ],
     },
     {
@@ -84,12 +84,12 @@ const roomsData = (t: (key: string) => string): Room[] => {
       name: 'Apartamento Luxo',
       type: 'Piscina ou bosque',
       description: 'Apto Luxo com vista para a piscina ou bosque',
-      image: '/images/rooms/Apartamento-luxo.jpg',
+      image: '/images/rooms/Apartamento-luxo-1440.webp',
       amenities: commonAmenities,
       tags: ['Luxo (quarto)'],
       gallery: [
-        { src: '/images/rooms/Apartamento-luxo.jpg', tag: 'Luxo (quarto)' },
-        { src: '/images/rooms/Apartamento-luxo2.jpg', tag: 'Luxo com vista piscina/jardim' },
+        { src: '/images/rooms/Apartamento-luxo-1440.webp', tag: 'Luxo (quarto)' },
+        { src: '/images/rooms/Apartamento-luxo2-1440.webp', tag: 'Luxo com vista piscina/jardim' },
       ],
     },
     {
@@ -97,11 +97,11 @@ const roomsData = (t: (key: string) => string): Room[] => {
       name: 'Apto Conjugado',
       type: 'Conjugado',
       description: 'Apto Conjugado ideal para famílias, com ambientes integrados',
-      image: '/images/rooms/conjugado.jpg',
+      image: '/images/rooms/conjugado-1440.webp',
       amenities: commonAmenities,
       tags: ['Conjugado'],
       gallery: [
-        { src: '/images/rooms/conjugado.jpg', tag: 'Apto Conjugado' },
+        { src: '/images/rooms/conjugado-1440.webp', tag: 'Apto Conjugado' },
       ],
     },
     {
@@ -127,7 +127,7 @@ const roomsData = (t: (key: string) => string): Room[] => {
       tags: ['Master com sacada'],
       gallery: [
         { src: '/images/rooms/Suite-Master.jpg', tag: 'Suíte Master com sacada' },
-        { src: '/images/rooms/Suite-Master2.jpg', tag: 'Suíte Master especial' },
+        { src: '/images/rooms/Suite-Master2-1440.webp', tag: 'Suíte Master especial' },
       ],
     },
     {
@@ -135,11 +135,11 @@ const roomsData = (t: (key: string) => string): Room[] => {
       name: 'Suíte Master',
       type: 'Especial',
       description: 'Suíte Master especial com sacada e vista para a piscina',
-      image: '/images/rooms/Suite-Master2.jpg',
+      image: '/images/rooms/Suite-Master2-1440.webp',
       amenities: commonAmenities,
       tags: ['Master especial'],
       gallery: [
-        { src: '/images/rooms/Suite-Master2.jpg', tag: 'Suíte Master especial com sacada e vista para a piscina' },
+        { src: '/images/rooms/Suite-Master2-1440.webp', tag: 'Suíte Master especial com sacada e vista para a piscina' },
       ],
     },
   ];
@@ -325,12 +325,11 @@ const Accommodations = ({ onBookingClick, compact }: AccommodationsProps) => {
                         <Card className="group card-standard card-standard-hover border-0 h-full flex flex-col md:min-h-[500px] pt-0">
                           <CardContent className="p-0 flex-1 flex flex-col">
                             <div className="card-media-fixed bg-black rounded-t-xl">
-                              <Image
+                              <RoomPhoto
                                 src={room.image}
                                 alt={room.description || room.name}
-                                fill
-                                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                                 className="card-media-img-cover"
+                                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                               />
                               {null}
                             </div>
@@ -441,13 +440,12 @@ const Accommodations = ({ onBookingClick, compact }: AccommodationsProps) => {
                   <CardContent className="p-0">
                     <div className="grid lg:grid-cols-5 gap-0">
                       <div className="lg:col-span-3 relative h-[460px] sm:h-[540px] lg:h-[620px] group bg-black overflow-hidden">
-                        <Image
+                        <RoomPhoto
                           src={room.image}
                           alt={getRoomAlt(room)}
-                          fill
                           className="object-cover object-center"
                           priority
-                          quality={85}
+                          sizes="(min-width: 1024px) 60vw, 160vw"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-navy/30 to-transparent" />
                         <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
@@ -524,13 +522,12 @@ const Accommodations = ({ onBookingClick, compact }: AccommodationsProps) => {
                     <CardContent className="p-0">
                       <div className="relative h-[50vh] sm:h-[60vh] md:h-[70vh] lg:h-[75vh] bg-white">
                         {rooms[currentRoom].gallery && rooms[currentRoom].gallery.length > 0 && (
-                          <Image
+                          <RoomPhoto
                             src={rooms[currentRoom].gallery[currentPhotoIndex].src}
                             alt={getRoomAlt(rooms[currentRoom])}
-                            fill
                             className="object-contain"
-                            quality={85}
                             priority
+                            sizes="100vw"
                           />
                         )}
 
@@ -577,7 +574,7 @@ const Accommodations = ({ onBookingClick, compact }: AccommodationsProps) => {
                                     }`}
                                   aria-label={`Selecionar foto ${idx + 1}`}
                                 >
-                                  <Image src={photo.src} alt={photo.tag ?? rooms[currentRoom].type} fill className="object-cover" quality={75} />
+                                  <RoomPhoto src={photo.src} alt={photo.tag ?? rooms[currentRoom].type} className="object-cover" sizes="128px" />
                                 </button>
                               ))}
                             </div>
@@ -653,12 +650,11 @@ const Accommodations = ({ onBookingClick, compact }: AccommodationsProps) => {
                 }`}>
                 <CardContent className="p-0">
                   <div className="relative w-full aspect-[4/3] group">
-                    <Image
+                    <RoomPhoto
                       src={room.image}
                       alt={getRoomAlt(room)}
-                      fill
                       className="object-cover object-center"
-                      quality={85}
+                      sizes="(min-width: 1024px) 50vw, 100vw"
                     />
                     {null}
 
