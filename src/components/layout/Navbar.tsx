@@ -92,13 +92,13 @@ const Navbar = ({ onBookingClick }: NavbarProps) => {
           </motion.div>
 
           {/* Desktop Menu */}
-          <div className="hidden min-[812px]:block flex-1 min-w-0">
-            <div className="ml-0 xl:ml-8 flex items-baseline justify-center xl:justify-start space-x-2 lg:space-x-3 xl:space-x-6">
+          <div className="hidden lg:block flex-1 min-w-0">
+            <div className="ml-0 min-[1440px]:ml-8 flex items-baseline justify-center min-[1440px]:justify-start whitespace-nowrap space-x-1 min-[1100px]:space-x-3 min-[1440px]:space-x-6">
               {menuItems.map((item, index) => (
                 <motion.a
                   key={item.name}
                   href={item.href}
-                  className={`px-1 xl:px-3 py-2 text-sm font-medium transition-colors duration-200 hover:text-gold ${isScrolled ? 'text-navy' : 'text-white'
+                  className={`px-1 min-[1440px]:px-3 py-2 text-sm font-medium transition-colors duration-200 hover:text-gold ${isScrolled ? 'text-navy' : 'text-white'
                     }`}
                   whileHover={{ scale: 1.05 }}
                   initial={{ opacity: 0, y: -20 }}
@@ -110,29 +110,29 @@ const Navbar = ({ onBookingClick }: NavbarProps) => {
               ))}
               <Link
                 href="/passeios"
-                className={`px-1 xl:px-3 py-2 text-sm font-medium transition-colors duration-200 hover:text-gold ${isScrolled ? 'text-navy' : 'text-white'}`}
+                className={`px-1 min-[1440px]:px-3 py-2 text-sm font-medium transition-colors duration-200 hover:text-gold ${isScrolled ? 'text-navy' : 'text-white'}`}
               >
                 Passeios
               </Link>
               {/* Language Selector */}
-              <div className="hidden xl:block ml-2 xl:ml-4">
+              <div className="hidden xl:block ml-2 min-[1440px]:ml-4">
                 <CompactLanguageSelector className="text-sm" isScrolled={isScrolled} />
               </div>
             </div>
           </div>
 
           {/* CTA Button */}
-          <div className="hidden min-[812px]:block flex-shrink-0">
+          <div className="hidden lg:block flex-shrink-0">
             <Button
               onClick={handleBookingClick}
-              className={`font-semibold px-6 py-2 rounded-full transition-all duration-300 hover:scale-105 hover:shadow-lg ${isScrolled
+              className={`font-semibold px-4 xl:px-6 py-2 rounded-full transition-all duration-300 hover:scale-105 hover:shadow-lg ${isScrolled
                 ? 'bg-gold hover:bg-gold/90 text-navy'
                 : 'bg-white hover:bg-white/90 text-navy'
                 }`}
               aria-label="Reservar pelo menu"
 
               // Prevent wrapping on mid screens
-              style={{ minWidth: 160 }}
+              style={{ minWidth: 140 }}
             >
               <Phone className="w-4 h-4 mr-2" />
               {bookNowLabel}
@@ -140,7 +140,7 @@ const Navbar = ({ onBookingClick }: NavbarProps) => {
           </div>
 
           {/* Mobile menu button */}
-          <div className="min-[812px]:hidden">
+          <div className="lg:hidden">
             <Button
               onClick={() => setIsOpen(!isOpen)}
               onKeyDown={handleKeyDown}
@@ -161,7 +161,7 @@ const Navbar = ({ onBookingClick }: NavbarProps) => {
       {/* Mobile Menu */}
       <motion.div
         id="mobile-menu"
-        className={`min-[812px]:hidden ${isOpen ? 'block' : 'hidden'
+        className={`lg:hidden ${isOpen ? 'block' : 'hidden'
           } bg-white/95 backdrop-blur-md border-t border-gray-200`}
         initial={{ opacity: 0, height: 0 }}
         animate={{
