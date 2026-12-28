@@ -610,3 +610,9 @@
   background-color: rgba(0, 0, 0, 0.03);
   opacity: 1;
 }
+
+/* Seções abaixo do topo: o navegador só monta quando a pessoa chega perto, e a primeira foto aparece antes */
+.render-on-scroll {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}

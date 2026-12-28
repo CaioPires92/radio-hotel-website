@@ -76,18 +76,28 @@ function HomePage() {
       
       
 
-      <About />
+      <div className="render-on-scroll">
+        <About />
+      </div>
       {/* <Events /> */}
       {/* Seções */}
       {/* Hero, About, etc. */}
       {/* Usa versão compacta na Home */}
-      <Accommodations compact />
+      <div className="render-on-scroll">
+        <Accommodations compact />
+      </div>
       <WaveDivider variant="line" color="#b2ab70" height={44} className="-mt-1 -mb-1" />
-      <Highlights />
+      <div className="render-on-scroll">
+        <Highlights />
+      </div>
       <WaveDivider variant="line" color="#b2ab70" height={44} className="-mt-1 -mb-1" />
-      <ParallaxSection onBookingClick={() => setIsBookingFormOpen(true)} />
+      <div className="render-on-scroll">
+        <ParallaxSection onBookingClick={() => setIsBookingFormOpen(true)} />
+      </div>
       <BandSeparator height={12} color="#b2ab70" />
-      <Footer />
+      <div className="render-on-scroll">
+        <Footer />
+      </div>
 
       {/* Modals and Floating Elements */}
       {bookingFormUsed && (
