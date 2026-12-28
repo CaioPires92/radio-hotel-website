@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import Image from 'next/image';
+import RoomPhoto from '@/components/ui/RoomPhoto';
 import { useTranslation } from '@/components/i18n/I18nProvider';
 
 interface AccommodationsHeroProps {
@@ -11,7 +11,7 @@ interface AccommodationsHeroProps {
 
 export default function AccommodationsHero({
   heightClass = 'min-h-[50vh] md:min-h-[60vh]',
-  imageSrc = '/images/rooms/Apartamento-luxo.jpg',
+  imageSrc = '/images/rooms/Apartamento-luxo-1440.webp',
 }: AccommodationsHeroProps) {
   const { t } = useTranslation();
 
@@ -25,14 +25,12 @@ export default function AccommodationsHero({
       {/* Background Image */}
       <div className="absolute inset-0">
         <div className="relative w-full h-full">
-          <Image
+          <RoomPhoto
             src={imageSrc}
             alt={t('accommodations.title')}
-            fill
             priority
             className="object-cover"
             sizes="100vw"
-            quality={85}
           />
           <div className="absolute inset-0 bg-navy bg-gradient-to-r from-navy to-blue opacity-70" />
         </div>
