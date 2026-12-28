@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { useTranslation } from '@/components/i18n/I18nProvider';
 import LoadingSpinner from '@/components/ui/LoadingSpinner';
 import Image from 'next/image';
+import ResponsivePhoto from '@/components/ui/ResponsivePhoto';
 import { buildWhatsAppUrl, PHONE_RESERVAS, PHONE_RECEPCAO_1, PHONE_RECEPCAO_2, PHONE_RECEPCAO_MOBILE, EMAIL_RESERVAS, ADDRESS } from '@/lib/config';
 import {
   Phone,
@@ -133,15 +134,7 @@ const Footer = () => {
       {/* Background Image */}
       <div className="absolute inset-0">
         <div className="relative w-full h-full">
-          <Image
-            src="/images/hero/hero2.jpg"
-            alt="Radio Hotel Background"
-            fill
-            className="object-cover"
-            sizes="100vw"
-            quality={75}
-            priority={false}
-          />
+          <ResponsivePhoto photo="/images/hero/hero2" alt="Radio Hotel Background" lazy />
         </div>
         <div className="absolute inset-0 bg-black bg-gradient-to-b from-black via-black to-black opacity-85" />
       </div>

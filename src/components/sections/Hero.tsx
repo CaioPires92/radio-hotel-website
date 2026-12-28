@@ -6,7 +6,7 @@ import { MapPin, Star, Phone, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import LoadingSpinner from '@/components/ui/LoadingSpinner';
 import { useTranslation } from '@/components/i18n/I18nProvider';
-import Image from 'next/image';
+import ResponsivePhoto, { photoSrcSet, type PhotoName } from '@/components/ui/ResponsivePhoto';
 import { buildWhatsAppUrl } from '@/lib/config';
 
 interface HeroProps {
@@ -37,24 +37,24 @@ const Hero = ({ onBookingClick, heightClass = 'min-h-[50vh] sm:min-h-[65vh] md:m
     }
   };
 
-  const slides = [
+  const slides: { id: number; image: PhotoName; title: string; subtitle: string; description: string }[] = [
     {
       id: 1,
-      image: '/images/hero/hero1.jpg',
+      image: '/images/hero/hero1',
       title: t('hero.slide1.title'),
       subtitle: t('hero.slide1.subtitle'),
       description: t('hero.slide1.description'),
     },
     {
       id: 2,
-      image: '/images/hero/hero2.jpg',
+      image: '/images/hero/hero2',
       title: t('hero.slide2.title'),
       subtitle: t('hero.slide2.subtitle'),
       description: t('hero.slide2.description'),
     },
     {
       id: 3,
-      image: '/images/hero/hero3.jpg',
+      image: '/images/hero/hero3',
       title: t('hero.slide3.title'),
       subtitle: t('hero.slide3.subtitle'),
       description: t('hero.slide3.description'),
@@ -76,6 +76,25 @@ const Hero = ({ onBookingClick, heightClass = 'min-h-[50vh] sm:min-h-[65vh] md:m
     }, 6000);
     return () => clearInterval(timer);
   }, [slides.length, isPaused, reduceMotion]);
+
+  // Busca a próxima foto só depois que a página terminou de carregar
+  const nextImage = slides[(currentSlide + 1) % slides.length].image;
+  useEffect(() => {
+    let timer: number | undefined;
+    const schedule = () => {
+      timer = window.setTimeout(() => {
+        const img = new window.Image();
+        img.sizes = '100vw';
+        img.srcset = photoSrcSet(nextImage);
+      }, 2000);
+    };
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
+    return () => {
+      window.removeEventListener('load', schedule);
+      window.clearTimeout(timer);
+    };
+  }, [nextImage]);
 
   const nextSlide = () => {
     setCurrentSlide((prev) => (prev + 1) % slides.length);
@@ -152,7 +171,8 @@ const Hero = ({ onBookingClick, heightClass = 'min-h-[50vh] sm:min-h-[65vh] md:m
     >
       {/* Background Carousel */}
       <div className="absolute inset-0">
-        <AnimatePresence mode="wait">
+        {/* initial={false}: a primeira foto já vem visível no HTML; o efeito fica só para as trocas */}
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={currentSlide}
             className="absolute inset-0"
@@ -162,14 +182,10 @@ const Hero = ({ onBookingClick, heightClass = 'min-h-[50vh] sm:min-h-[65vh] md:m
             transition={{ duration: 1.2, ease: 'easeInOut' }}
           >
             <div className="relative w-full h-full">
-              <Image
-                src={slides[currentSlide].image}
+              <ResponsivePhoto
+                photo={slides[currentSlide].image}
                 alt={slides[currentSlide].title}
-                fill
                 priority={currentSlide === 0}
-                className="object-cover"
-                sizes="100vw"
-                quality={85}
               />
               <div className="absolute inset-0 bg-navy bg-gradient-to-r from-navy to-blue opacity-60" />
               {/* Pattern sutil por cima do gradiente */}
@@ -182,26 +198,11 @@ const Hero = ({ onBookingClick, heightClass = 'min-h-[50vh] sm:min-h-[65vh] md:m
         </AnimatePresence>
       </div>
 
-      {/* Preload next images */}
-      {slides.map((slide, index) => {
-        if (index !== currentSlide && index <= currentSlide + 1) {
-          return (
-            <link
-              key={slide.id}
-              rel="preload"
-              as="image"
-              href={slide.image}
-            />
-          );
-        }
-        return null;
-      })}
-
       {/* Content Overlay */}
       <div className="relative z-10 h-full flex items-start lg:items-center">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-10 md:pt-8 lg:pt-0 max-[639px]:pt-20 pb-16 sm:pb-20 md:pb-24 lg:pb-0">
           <div className="max-w-3xl">
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={currentSlide}
                 initial={{ opacity: 0, y: 50 }}

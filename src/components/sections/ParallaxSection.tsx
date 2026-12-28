@@ -5,16 +5,16 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { Phone, Calendar, MapPin, Star } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useTranslation } from '@/components/i18n/I18nProvider';
-import Image from 'next/image';
+import ResponsivePhoto, { type PhotoName } from '@/components/ui/ResponsivePhoto';
 import { buildWhatsAppUrl } from '@/lib/config';
 
 interface ParallaxSectionProps {
   onBookingClick?: () => void;
-  backgroundSrc?: string;
+  backgroundSrc?: PhotoName;
 
 }
 
-const ParallaxSection = ({ onBookingClick, backgroundSrc = "/images/hero/hero1.jpg" }: ParallaxSectionProps) => {
+const ParallaxSection = ({ onBookingClick, backgroundSrc = "/images/hero/hero1" }: ParallaxSectionProps) => {
   const { t } = useTranslation();
   const [mounted, setMounted] = useState(false);
   const { scrollY } = useScroll();
@@ -65,15 +65,7 @@ const ParallaxSection = ({ onBookingClick, backgroundSrc = "/images/hero/hero1.j
         style={{ y: backgroundY }}
       >
         <div className="relative w-full h-full">
-          <Image
-            src={backgroundSrc}
-            alt="Radio Hotel - Serra Negra"
-            fill
-            className="object-cover"
-            sizes="100vw"
-            quality={85}
-            priority={false}
-          />
+          <ResponsivePhoto photo={backgroundSrc} alt="Radio Hotel - Serra Negra" lazy />
         </div>
       </motion.div>
 

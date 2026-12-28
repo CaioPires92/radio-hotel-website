@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion';
 import { Award, Users, Star, Wifi, Car, Coffee, Utensils, Dumbbell, Smile, Waves, TreePine, PlugZap } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
-import Image from 'next/image';
+import ResponsivePhoto from '@/components/ui/ResponsivePhoto';
 import { useTranslation } from '@/components/i18n/I18nProvider';
 
 export default function About() {
@@ -79,12 +79,10 @@ export default function About() {
             <div className="relative">
               {/* Main Image fixa com overlay */}
               <div className="relative h-[500px] rounded-2xl overflow-hidden shadow-2xl">
-                <Image
-                  src="/about-hotel.jpg"
+                <ResponsivePhoto
+                  photo="/about-hotel"
                   alt="Radio Hotel - Vista Externa"
-                  fill
-                  className="object-cover"
-                  priority
+                  sizes="(min-width: 1024px) 60vw, 100vw"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy/20 to-transparent" />
               </div>
