@@ -78,8 +78,7 @@ export default function EventsModal({ isOpen, onClose }: EventsModalProps) {
     {
       id: 'carnaval-2027',
       title: 'Feriado de Carnaval',
-      image: '/images/events/carnaval.webp',
-      date: '6 a 9 de fevereiro de 2027',
+      image: '/images/events/carnaval-2027.webp',
       expiresOn: '2027-02-10',
     },
     {
