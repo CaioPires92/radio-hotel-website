@@ -87,13 +87,6 @@ vi.mock('framer-motion', () => ({
   useTransform: () => 0,
 }));
 
-vi.mock('embla-carousel-react', () => ({
-  default: () => [
-    { current: null },
-    { scrollNext: vi.fn(), scrollPrev: vi.fn(), canScrollNext: () => true, canScrollPrev: () => false },
-  ],
-}));
-
 vi.mock('@/components/ui/button', () => ({
   Button: ({ children, ...props }: PropsWithChildren<ButtonHTMLAttributes<HTMLButtonElement>>) => (
     <button {...props}>{children}</button>

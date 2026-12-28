@@ -122,11 +122,11 @@ const roomsData = (t: (key: string) => string): Room[] => {
       name: 'Suíte Master',
       type: 'Com sacada',
       description: 'Suíte Master com sacada e vista para a piscina',
-      image: '/images/rooms/Suite-Master-com-sacada.jpg',
+      image: '/images/rooms/Suite-Master.jpg',
       amenities: commonAmenities,
       tags: ['Master com sacada'],
       gallery: [
-        { src: '/images/rooms/Suite-Master-com-sacada.jpg', tag: 'Suíte Master com sacada' },
+        { src: '/images/rooms/Suite-Master.jpg', tag: 'Suíte Master com sacada' },
         { src: '/images/rooms/Suite-Master2.jpg', tag: 'Suíte Master especial' },
       ],
     },
